@@ -1,0 +1,13 @@
+@layer base {
+  html { background: var(--color-ink); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { color: var(--color-snow); font-size: 1.125rem; line-height: 1.55; word-spacing: .04em; }
+  h1, h2, h3 { font-weight: 300; line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+  p, dd { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: .01ms !important; animation: none !important; }
+}

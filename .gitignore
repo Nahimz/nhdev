@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+
+# Herramientas de trabajo locales: no forman parte del sitio
+.claude/
+.taste-skill/
+skills-lock.json

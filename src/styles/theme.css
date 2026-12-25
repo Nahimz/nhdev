@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Hubot Sans";
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("../assets/fonts/hubot-sans.woff2") format("woff2");
+}
+/* El cero de Hubot Sans lleva barra y confunde en las fechas: se usa el de su fuente hermana */
+@font-face {
+  font-family: "Hubot Sans";
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+30;
+  src: url("../assets/fonts/zero.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sometype Mono";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/sometype-mono.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Hubot Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Sometype Mono", Consolas, monospace;
+
+  --color-ink: #070907; /* fondo */
+  --color-panel: #0e120d; /* paneles */
+  --color-moss: #1c2619; /* verde muy oscuro, para apoyar imágenes */
+  --color-line: #262c25; /* líneas finas */
+  --color-snow: #f1f4ef; /* texto principal */
+  --color-smoke: #a5afa1; /* texto secundario */
+  --color-accent: #acdf6b; /* el único color: acciones y estado activo */
+}
