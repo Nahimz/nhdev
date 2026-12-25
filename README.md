@@ -16,7 +16,7 @@ npm run preview  # abre la versión final
 ## Estructura
 
 ```text
-public/              CV, favicon e imagen para compartir
+public/              CV, favicon e portada para compartir
 src/
   App.tsx            orden de las secciones
   assets/            tipografías, logos e imágenes, una carpeta por proyecto

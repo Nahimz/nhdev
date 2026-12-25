@@ -33,7 +33,13 @@ function StoreScroll() {
   const sceneRef = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
   const { scrollYProgress } = useScroll({ target: sceneRef, offset: ['start start', 'end end'] })
-  const pageY = useTransform(scrollYProgress, [0, 0.95], ['0%', '-68.8%'])
+  const pageRef = useRef<HTMLImageElement>(null)
+  // Recorre la captura completa, sea cual sea la altura del marco
+  const pageY = useTransform(() => {
+    const progress = Math.min(1, scrollYProgress.get() / 0.95)
+    const page = pageRef.current
+    return page ? -progress * (page.offsetHeight - page.parentElement!.offsetHeight) : 0
+  })
   useMotionValueEvent(scrollYProgress, 'change', (v) => setCurrent(Math.min(screens.length - 1, Math.floor(v * screens.length))))
 
   const goTo = (i: number) => {
@@ -43,15 +49,14 @@ function StoreScroll() {
   }
 
   return (
-    <div ref={sceneRef} className="relative h-[230svh]">
-      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden pt-16">
+    <div ref={sceneRef} className="store-scene relative mt-10">
+      <div className="store-stage sticky">
         <div className="shell">
-          <div className="mx-auto md:max-w-[calc((100svh-180px)*2.14)]">
-            <div className="md:grid md:grid-cols-[74fr_23.2fr] md:gap-[2.8%]">
-              <div className="aspect-16/10 overflow-hidden rounded-md bg-[#f8f1e5] max-md:hidden">
-                <motion.img src={page} alt={t.storeTour.page} width={1200} height={2408} className="w-full" style={{ y: pageY }} />
+            <div className="md:flex md:h-(--frame) md:gap-[clamp(16px,2.6vw,36px)]">
+              <div className="min-w-0 flex-1 overflow-hidden rounded-md bg-[#f8f1e5] max-md:hidden">
+                <motion.img ref={pageRef} src={page} alt={t.storeTour.page} width={1200} height={2408} className="w-full" style={{ y: pageY }} />
               </div>
-              <div className="mx-auto w-[min(64vw,33svh)] overflow-hidden rounded-[24px] border-[6px] border-[#1b201a] bg-[#1b201a] md:relative md:w-full">
+              <div className="mx-auto w-[min(64vw,33svh)] overflow-hidden rounded-[24px] border-[6px] border-[#1b201a] bg-[#1b201a] md:relative md:mx-0 md:aspect-1/2 md:h-full md:w-auto">
                 <motion.div className="flex md:absolute md:inset-0" animate={{ x: `-${current * 100}%` }} transition={{ type: 'spring', stiffness: 210, damping: 30 }}>
                   {steps.map(({ alt }, i) => <img key={i} src={screens[i]} alt={alt} width={560} height={1120} className="w-full shrink-0 rounded-[18px] object-cover object-top" />)}
                 </motion.div>
@@ -60,7 +65,6 @@ function StoreScroll() {
             <ol className="mt-6 grid grid-cols-3 gap-x-5 [@media(max-height:520px)]:hidden">
               {steps.map(({ label }, i) => <Step key={i} label={label} index={i} active={current === i} progress={scrollYProgress} onSelect={() => goTo(i)} />)}
             </ol>
-          </div>
         </div>
       </div>
     </div>
@@ -73,7 +77,7 @@ function Step({ label, index, active, progress, onSelect }: StepProps) {
   const scaleX = useTransform(progress, [index / screens.length, (index + 1) / screens.length], [0, 1])
   return (
     <li>
-      <button type="button" onClick={onSelect} aria-current={active ? 'step' : undefined} className={`w-full pb-3 text-left transition-colors ${active ? 'text-snow' : 'text-smoke hover:text-snow'}`}>
+      <button type="button" onClick={onSelect} aria-current={active ? 'step' : undefined} className={`w-full text-left transition-colors ${active ? 'text-snow' : 'text-smoke hover:text-snow'}`}>
         <span className="mb-3 block h-px bg-[#3a4238]"><motion.span className="block h-full origin-left bg-accent" style={{ scaleX }} /></span>
         {label}
       </button>

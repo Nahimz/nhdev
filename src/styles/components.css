@@ -44,3 +44,13 @@
 .tree-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid #56614f; }
 .tree-item:last-child::before { bottom: auto; height: 32px; }
 .tree-item::after { content: ""; position: absolute; left: 0; top: 32px; width: 22px; border-top: 1px solid #56614f; }
+
+/* Recorrido de la tienda: la escena mide lo que ocupa su contenido y queda centrada bajo la cabecera */
+.store-scene { --stage: calc(min(64vw, 33svh) * 2 + 74px); height: calc(var(--stage) + 125svh); }
+.store-stage { top: calc(64px + max(12px, (100svh - 64px - var(--stage)) / 2)); }
+@media (min-width: 768px) {
+  .store-scene {
+    --frame: min((100vw - 2 * clamp(20px, 3.4vw, 56px)) * .4625, 614px, 100svh - 190px);
+    --stage: calc(var(--frame) + 66px);
+  }
+}

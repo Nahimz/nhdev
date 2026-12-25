@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Logo } from '@/components/ui/Logo'
 import type { Project } from '@/data/projects'
 import { useLanguage } from '@/i18n/LanguageProvider'
+import { ProjectTitle } from './ProjectTitle'
 
 /** Estructura común de los proyectos: presentación, demostración y ficha. */
 export function ProjectLayout({ project, children }: { project: Project; children: ReactNode }) {
@@ -15,8 +16,8 @@ export function ProjectLayout({ project, children }: { project: Project; childre
     <article id={project.id} aria-labelledby={titleId} className="min-w-0 py-[clamp(56px,6.5vw,96px)]">
       <header className="shell grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1fr_auto]">
         <div>
-          <h3 id={titleId} className="text-[clamp(1.75rem,3vw,2.75rem)]">{project.name}</h3>
-          <p className="mt-3 max-w-[36em] text-[1.1875rem] text-smoke">{summary}</p>
+          <ProjectTitle id={titleId} name={project.name} color={project.color} />
+          <p className="mt-2 max-w-[36em] text-[1.1875rem] text-smoke">{summary}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {project.site && <ButtonLink href={project.site}>{t.projects.visit}<ArrowUpRight aria-hidden="true" className="size-4" /></ButtonLink>}
